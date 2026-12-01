@@ -1,5 +1,8 @@
 # Azure Virtual Desktop — Enterprise Reference Architecture
 
+[![CI Validation](https://github.com/Atobatele-Kenny/azure-virtual-desktop-enterprise-architecture/actions/workflows/validate.yml/badge.svg)](https://github.com/Atobatele-Kenny/azure-virtual-desktop-enterprise-architecture/actions/workflows/validate.yml)
+
+
 > Engineering from first principles. An independent, infrastructure-as-code reference implementation for pooled Azure Virtual Desktop (AVD) workloads.
 
 **Status:** Reference implementation / not yet deployment-validated. No Azure resources have been deployed as part of this repository. It is **not** a production-ready blueprint without environment-specific security, identity, compliance and load testing.
@@ -62,9 +65,9 @@ flowchart TB
 
 | Check | Status |
 |---|---|
-| Repository structure checks | Automated locally |
-| Terraform formatting | CI configured; requires Terraform runner |
-| Terraform validation | CI configured; requires Terraform runner |
+| Repository structure checks | Passed locally and in CI |
+| Terraform formatting | Passed locally and in CI |
+| Terraform validation | Passed locally and in CI |
 | Azure deployment | Not executed |
 | Host join / user sign-in / FSLogix | Not tested |
 | Performance / recovery | Not tested |
@@ -79,7 +82,7 @@ flowchart TB
 
 ## Ownership and independence
 
-Created as an independent educational/reference engineering project. No Mirador, customer or employer source code, designs, secrets, endpoints or private operational information are included. See [SECURITY.md](SECURITY.md).
+Created as an independent educational/reference engineering project. No customer or employer source code, designs, secrets, endpoints or private operational information are included. See [SECURITY.md](SECURITY.md).
 
 ## License
 
