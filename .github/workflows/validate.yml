@@ -29,5 +29,7 @@ jobs:
         working-directory: terraform/environments/dev
         run: terraform validate -no-color
       - name: Repository checks
-        run: python -m pytest -q tests
+        run: |
+          python -m pip install pytest==8.4.2
+          python -m pytest -q tests
       # This CI does NOT run terraform plan/apply or require cloud credentials.
