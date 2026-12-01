@@ -18,4 +18,8 @@ def test_readme_disclaims_validation():
 
 def test_default_hosts_disabled():
     content = (ROOT / "terraform/environments/dev/variables.tf").read_text()
-    assert 'variable "enable_session_hosts" { type = bool default = false }' in content
+    import re
+    assert re.search(
+        r'variable "enable_session_hosts"\s*\{\s*type\s*=\s*bool\s+default\s*=\s*false\s*\}',
+        content,
+    )
