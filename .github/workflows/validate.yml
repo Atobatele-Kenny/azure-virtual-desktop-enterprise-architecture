@@ -1,0 +1,33 @@
+name: Validate reference implementation
+on:
+  push:
+    paths:
+      - 'terraform/**'
+      - 'tests/**'
+      - '.github/workflows/validate.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.10.5'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Terraform format
+        run: terraform fmt -check -recursive terraform
+      - name: Terraform init (no backend)
+        working-directory: terraform/environments/dev
+        run: terraform init -backend=false -input=false
+      - name: Terraform validate
+        working-directory: terraform/environments/dev
+        run: terraform validate -no-color
+      - name: Repository checks
+        run: python -m pytest -q tests
+      # This CI does NOT run terraform plan/apply or require cloud credentials.

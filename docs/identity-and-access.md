@@ -1,0 +1,7 @@
+# Identity, authorisation and host join
+
+AVD availability does not establish end-to-end identity readiness. Production requires selection and validation of a supported Microsoft Entra joined or hybrid AD joined scenario. For Entra-only hosts, review the current Microsoft-supported device-join extension, AVD login requirements, identity roles and possible custom RDP properties. Desktop app group user/group assignment (for example, Desktop Virtualization User) is deliberately **not** automated because the user/group ID is unknown. Configure assignments through approved access groups rather than individuals, enforce Conditional Access/MFA and least-privilege operator RBAC.
+
+The optional example host module provisions only a Windows VM baseline; it does NOT enrol the host in Microsoft Entra or the AVD host pool. Microsoft guidance, supported extension versions and registration processes can change, so add a separately validated identity-join and AVD registration workflow before claiming an end-to-end deployment. Registration tokens are secrets with expiration and can be exposed through Terraform state even when marked sensitive. Prefer managed secret injection and short-lived credentials.
+
+Azure Files/FSLogix profile access additionally requires independently selected authentication and appropriate network/RBAC/NTFS-style permissions; do not deploy broad file shares without a documented identity design.

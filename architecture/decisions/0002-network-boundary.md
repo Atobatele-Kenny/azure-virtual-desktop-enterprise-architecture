@@ -1,0 +1,3 @@
+# ADR-0002 — Private session-host subnet and no inbound public RDP
+
+**Status:** Accepted. **Context:** AVD session host connectivity relies on required outbound service communications and a brokered service; direct public RDP is unnecessary for normal user access. **Decision:** Hosts have no public IP and session-host subnet NSG has no inbound RDP allowance. **Consequences:** Administrative access must use an approved secure pathway and outbound network filtering must preserve all required Microsoft service URLs and ports. **Validation:** Verify host registration and remote sign-in while auditing effective routes, NSG rules, DNS and traffic. This design does not imply that default unrestricted outbound traffic meets a production security baseline.

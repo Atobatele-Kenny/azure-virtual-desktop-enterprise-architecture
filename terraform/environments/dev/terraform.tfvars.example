@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars and fill in YOUR OWN subscription (never commit terraform.tfvars).
+subscription_id    = "00000000-0000-0000-0000-000000000000"
+location           = "uksouth"
+name_prefix        = "avd-eng-ref-dev"
+vnet_cidr          = "10.88.0.0/16"
+subnet_cidr        = "10.88.10.0/24"
+max_session_limit  = 8
+enable_session_hosts = false
+# For a future optional baseline VM rollout, provide sensitive variables through secure
+# TF_VAR_* environment variables or a managed secrets store; do not put secrets here.
