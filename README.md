@@ -9,7 +9,9 @@
 
 ## Engineering objectives
 
-A resilient workspace platform must balance user experience, operational complexity, access control, isolation and total cost. This project makes these trade-offs visible, rather than treating AVD as a collection of portal configuration steps.
+I approached this project as a workspace engineering problem rather than a sequence of Azure portal configuration steps. The central question is how to balance user experience, operational complexity, access control, isolation and total cost.
+
+I separated the managed AVD resources, networking and optional session hosts into distinct modules so that their lifecycles and responsibilities remain visible. I deliberately left host enrolment and profile storage outside the automated baseline until the identity and storage decisions can be validated independently.
 
 - **Deployment:** Terraform modules provision an Azure resource group, VNet/subnet/NSG, Log Analytics workspace, AVD host pool (Pooled), desktop application group, workspace and application group association.
 - **Session hosts:** An *optional* module creates Windows 11 Enterprise multi-session session-host VMs as a baseline only. These VMs are NOT joined or registered with AVD; a supported join and agent-registration process is intentionally left for an independently validated follow-on. It is disabled by default.
